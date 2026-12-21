@@ -30,7 +30,7 @@ public sealed class Demo(Db db)
         var user = await CopyAsync(template.Name, template.Role, UserKind.Visitor);
         if (template.Role != Role.Candidate) return user;
         // Two CVs that are already compared with a job, so that the first page is not empty.
-        foreach (var id in new[] { "backend", "site-engineer" })
+        foreach (var id in new[] { "backend", "accountant" })
         {
             var cv = NewSampleCv(user, id);
             var ad = NewSampleAd(user, Catalogue.Cvs.First(c => c.Id == id).Ad);

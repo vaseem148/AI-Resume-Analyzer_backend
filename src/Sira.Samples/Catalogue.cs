@@ -20,12 +20,12 @@ public static class Catalogue
     [
         new("backend", "Karthik Samplewood", "Senior Backend Engineer", "columns", "backend", FileKind.Pdf, false),
         new("accountant", "Mariam Exampleton", "Senior Accountant", "header", "accountant", FileKind.Docx, false),
-        new("site-engineer", "عمر النموذجي", "مهندس مدني أول", "arabic", "site-engineer", FileKind.Pdf, true),
         new("nurse", "Grace Specimen", "Registered Nurse", "picture", "nurse", FileKind.Pdf, false),
         new("marketer", "Marco Demoson", "Digital Marketing Specialist", "hidden", "marketer", FileKind.Pdf, false),
-        new("hr", "هدى المثالي", "أخصائي موارد بشرية", "word", "hr", FileKind.Docx, true),
         new("front-desk", "Ana Testwell", "Guest Service Agent", "dates", "front-desk", FileKind.Pdf, false),
         new("analyst", "Yusuf Draftson", "Senior Data Analyst", "clean", "analyst", FileKind.Pdf, false),
+        new("site-engineer", "عمر النموذجي", "مهندس مدني أول", "arabic", "site-engineer", FileKind.Pdf, true),
+        new("hr", "هدى المثالي", "أخصائي موارد بشرية", "word", "hr", FileKind.Docx, true),
     ];
 
     public static byte[] File(string id, DateOnly today)
