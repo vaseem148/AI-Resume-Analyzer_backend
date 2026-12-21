@@ -1,0 +1,180 @@
+# The format is explained at the top of technology.txt.
+
+# accounting and finance
+accounting|Accounting|accountant;bookkeeping;general ledger;book keeping|المحاسبة;محاسب;محاسبة;دفتر الأستاذ|discipline|
+financialreporting|Financial reporting|financial statements;financial reports;month-end closing;month end close;month-end close;year-end closing|إعداد التقارير المالية;التقارير المالية;القوائم المالية;الإقفال الشهري|finance|>accounting
+ifrs|IFRS|international financial reporting standards|المعايير الدولية للتقارير المالية;معايير المحاسبة الدولية|finance|>financialreporting ~gaap
+gaap|GAAP|us gaap||finance|>financialreporting ~ifrs
+vat|UAE VAT|vat;vat returns;value added tax;vat filing;vat return|ضريبة القيمة المضافة;الإقرارات الضريبية|finance|~corporatetax
+corporatetax|Corporate tax|corporate income tax;tax compliance;taxation;zakat|ضريبة الشركات;الزكاة|finance|~vat
+accountspayable|Accounts payable|accounts payables;supplier invoices;payables|الحسابات الدائنة;الذمم الدائنة;فواتير الموردين|finance|>accounting ~accountsreceivable
+accountsreceivable|Accounts receivable|receivables;collections;credit control|الحسابات المدينة;الذمم المدينة;التحصيل|finance|>accounting ~accountspayable
+bankreconciliation|Bank reconciliation|bank reconciliations;reconciliations;reconciliation|التسويات البنكية;تسوية البنك;مطابقة الحسابات|finance|>accounting
+payroll|Payroll|wps;wage protection system;payroll processing|الرواتب;مسير الرواتب;كشوف الرواتب;نظام حماية الأجور|finance|
+budgeting|Budgeting|budgets;budget planning;forecasting;financial planning;fp&a|إعداد الموازنات;الموازنة;التخطيط المالي|finance|~financialanalysis
+financialanalysis|Financial analysis|financial analyst;financial modelling;financial modeling;variance analysis;valuation|التحليل المالي;محلل مالي;النمذجة المالية|finance|~budgeting
+auditing|Auditing|internal audit;external audit;auditor;audit|التدقيق;المراجعة;مدقق حسابات;التدقيق الداخلي|finance|~accounting
+costaccounting|Cost accounting|cost control;cost analysis;costing|محاسبة التكاليف;ضبط التكاليف|finance|>accounting
+treasury|Treasury|cash flow management;cash management;cash flow|الخزينة;إدارة النقد;التدفق النقدي|finance|
+sap|SAP|sap fico;sap fi;sap s/4hana;sap mm;sap erp|ساب|erp|>erp ~oracleerp ~dynamics ~odoo
+oracleerp|Oracle ERP|oracle fusion;oracle financials;netsuite;oracle ebs|أوراكل فيوجن|erp|>erp ~sap ~dynamics
+dynamics|Microsoft Dynamics|dynamics 365;ms dynamics;microsoft dynamics 365;navision|مايكروسوفت داينمكس|erp|>erp ~sap ~oracleerp ~odoo
+odoo|Odoo||أودو|erp|>erp ~sap ~dynamics
+erp|ERP systems|erp;erp system;enterprise resource planning|أنظمة تخطيط الموارد;نظام تخطيط الموارد|erp|
+tally|Tally|tally erp;tally prime|تالي|tool|>accounting ~quickbooks ~zohobooks
+quickbooks|QuickBooks|quick books|كويك بوكس|tool|>accounting ~tally ~zohobooks ~xero
+zohobooks|Zoho Books|zoho|زوهو|tool|>accounting ~quickbooks ~tally
+xero|Xero|||tool|>accounting ~quickbooks
+cpa|CPA|certified public accountant|محاسب قانوني معتمد|certificate|>accounting ~acca ~cma
+acca|ACCA|chartered certified accountant;chartered accountant||certificate|>accounting ~cpa ~cma
+cma|CMA|certified management accountant||certificate|>accounting ~cpa ~acca
+cfa|CFA|chartered financial analyst||certificate|>financialanalysis
+socpa|SOCPA||الهيئة السعودية للمحاسبين|certificate|>accounting ~cpa
+
+# engineering and construction
+civilengineering|Civil engineering|civil engineer;site engineer;structural engineer|الهندسة المدنية;مهندس مدني;مهندس موقع|discipline|
+mechanicalengineering|Mechanical engineering|mechanical engineer;mep engineer|الهندسة الميكانيكية;مهندس ميكانيكي|discipline|
+electricalengineering|Electrical engineering|electrical engineer;low voltage;power distribution|الهندسة الكهربائية;مهندس كهربائي|discipline|
+architecture|Architecture|architectural design;architectural engineer|الهندسة المعمارية;مهندس معماري|discipline|
+autocad|AutoCAD|auto cad;civil 3d|أوتوكاد;اوتوكاد|tool|~revit
+revit|Revit|autodesk revit|ريفيت|tool|>bim ~autocad
+bim|BIM|building information modelling;building information modeling;navisworks|نمذجة معلومات البناء|concept|
+etabs|ETABS|staad pro;staad.pro;sap2000|إيتابس|tool|>structuraldesign
+structuraldesign|Structural design|structural analysis;reinforced concrete design|التصميم الإنشائي;التحليل الإنشائي|engineering|>civilengineering
+primavera|Primavera P6|primavera;oracle primavera|بريمافيرا|tool|>projectplanning ~msproject
+msproject|MS Project|microsoft project|مايكروسوفت بروجكت|tool|>projectplanning ~primavera
+projectplanning|Project scheduling|project planning;planning engineer;construction schedules;time schedules|جدولة المشاريع;تخطيط المشاريع;مهندس تخطيط|engineering|
+quantitysurveying|Quantity surveying|quantity surveyor;boq;bill of quantities;bills of quantities;cost estimation|حصر الكميات;جداول الكميات;مساح كميات|engineering|
+sitesupervision|Site supervision|site supervisor;construction supervision;site inspection;site inspections|الإشراف على المواقع;الإشراف على الموقع;الإشراف الميداني|engineering|
+hse|Health and safety|hse;nebosh;iosh;osha;safety officer;occupational health|السلامة والصحة المهنية;السلامة المهنية;مسؤول سلامة|engineering|
+qaqc|QA/QC|quality control;iso 9001;quality inspector|ضبط الجودة;مراقبة الجودة;ضمان الجودة|engineering|
+hvac|HVAC|air conditioning;chillers|التكييف والتبريد;أنظمة التكييف|engineering|>mechanicalengineering
+mep|MEP|mechanical electrical and plumbing;plumbing|الأعمال الكهروميكانيكية|engineering|
+fidic|FIDIC|contract administration;contracts management;fidic contracts|عقود فيديك;إدارة العقود|engineering|
+dubaimunicipality|Dubai Municipality approvals|municipality approvals;dewa approvals;authority approvals|موافقات بلدية دبي;موافقات البلدية|engineering|
+facilitymanagement|Facility management|facilities management;building maintenance;facility manager|إدارة المرافق;صيانة المباني|discipline|
+solidworks|SolidWorks|solid works;catia;autodesk inventor|سوليدووركس|tool|~autocad
+plc|PLC|scada;siemens plc|التحكم المنطقي المبرمج|engineering|>electricalengineering
+
+# project management
+projectmanagement|Project management|project manager;managing projects;project coordinator|إدارة المشاريع;مدير مشروع;مدير مشاريع|discipline|
+pmp|PMP|project management professional|محترف إدارة المشاريع|certificate|>projectmanagement ~prince2
+prince2|PRINCE2|prince 2||certificate|>projectmanagement ~pmp
+stakeholders|Stakeholder management|stakeholder engagement;stakeholders;stakeholder communication|إدارة أصحاب المصلحة;أصحاب المصلحة|business|
+riskmanagement|Risk management|risk assessment;risk assessments|إدارة المخاطر;تقييم المخاطر|business|
+businessanalysis|Business analysis|business analyst;requirements gathering;gap analysis|تحليل الأعمال;محلل أعمال|discipline|
+productmanagement|Product management|product manager;product owner;product roadmap;roadmaps|إدارة المنتجات;مدير منتج|discipline|
+processimprovement|Process improvement|lean six sigma;six sigma;continuous improvement;process optimization;lean management|تحسين العمليات;التحسين المستمر|business|
+teamleadership|Team leadership|team leader;leading teams;team management;people management;staff supervision|قيادة الفريق;قيادة الفرق;إدارة الفريق|business|
+
+# human resources and administration
+hr|Human resources|hr;hr generalist;hr officer;human resource;hr executive|الموارد البشرية;أخصائي موارد بشرية;موارد بشرية|discipline|
+recruitment|Recruitment|recruiting;talent acquisition;recruiter;sourcing candidates|التوظيف;الاستقطاب;استقطاب الكفاءات;أخصائي توظيف|hr|
+onboarding|Onboarding|employee onboarding;induction|تهيئة الموظفين|hr|
+employeerelations|Employee relations|employee engagement;grievance handling|علاقات الموظفين|hr|
+uaelabourlaw|UAE labour law|uae labor law;labour law;labor law;mohre|قانون العمل الإماراتي;قانون العمل;نظام العمل|hr|
+performancemanagement|Performance management|performance reviews;performance appraisals;kpis|إدارة الأداء;تقييم الأداء|hr|
+traininganddevelopment|Training and development|training programmes;training programs;learning and development;staff training|التدريب والتطوير;تدريب الموظفين|hr|
+hris|HR systems|hris;hrms;bayzat;successfactors;workday|أنظمة الموارد البشرية|hr|
+visaprocessing|Visa processing|visa applications;pro services;emirates id;government relations|معاملات التأشيرات;معقب;العلاقات الحكومية;المعاملات الحكومية|admin|
+administration|Office administration|administrative support;admin assistant;administrative assistant;office manager;secretary;executive assistant|الأعمال الإدارية;الإدارة المكتبية;مساعد إداري;سكرتارية;مدير مكتب|discipline|
+documentcontrol|Document control|document controller;filing;aconex;records management|مراقبة الوثائق;ضبط الوثائق;الأرشفة|admin|
+msoffice|Microsoft Office|ms office;office 365;microsoft 365;ms word;microsoft word;outlook|مايكروسوفت أوفيس;برامج أوفيس|tool|>excel
+powerpoint|PowerPoint|ms powerpoint;presentations|باوربوينت;العروض التقديمية|tool|
+scheduling|Scheduling|calendar management;travel arrangements;meeting coordination;diary management|تنظيم المواعيد;جدولة المواعيد|admin|
+
+# sales, service, marketing
+sales|Sales|sales executive;salesperson;sales manager;sales representative|المبيعات;مندوب مبيعات;مدير مبيعات;مسؤول مبيعات|discipline|
+b2bsales|B2B sales|b2b;corporate sales;key account management;key accounts;account manager|المبيعات للشركات;إدارة كبار العملاء|sales|>sales
+retail|Retail|retail sales;store manager;merchandising;visual merchandising|البيع بالتجزئة;التجزئة;مدير متجر|sales|>sales
+realestate|Real estate|property consultant;real estate agent;rera;leasing;property management|العقارات;مستشار عقاري;وسيط عقاري;التأجير|sales|~sales
+negotiation|Negotiation|negotiating;negotiations;negotiated|التفاوض;مهارات التفاوض|business|
+crm|CRM|customer relationship management;crm systems|إدارة علاقات العملاء|tool|
+salesforce|Salesforce|salesforce crm;sales cloud|سيلزفورس|tool|>crm ~hubspot ~zohocrm
+hubspot|HubSpot|||tool|>crm ~salesforce ~zohocrm
+zohocrm|Zoho CRM|||tool|>crm ~salesforce ~hubspot
+customerservice|Customer service|customer care;customer support;client service;guest service;customer service representative|خدمة العملاء;خدمة الزبائن;ممثل خدمة عملاء|discipline|
+callcentre|Call centre|call center;inbound calls;outbound calls;contact centre|مركز الاتصال;مركز اتصال|service|>customerservice
+complaints|Complaint handling|complaint resolution;handling complaints;guest complaints;customer complaints|معالجة الشكاوى;حل الشكاوى|service|>customerservice
+pos|POS systems|pos;point of sale;cash handling;cashier|نقاط البيع;أمين صندوق;كاشير|service|
+marketing|Marketing|marketing executive;marketing specialist;marketing manager;marketing campaigns|التسويق;أخصائي تسويق;مدير تسويق|discipline|
+digitalmarketing|Digital marketing|online marketing;digital marketer;performance marketing|التسويق الرقمي;التسويق الإلكتروني;مسوق رقمي|discipline|>marketing
+seo|SEO|search engine optimization;search engine optimisation;technical seo|تحسين محركات البحث;سيو|marketing|>digitalmarketing ~sem
+sem|Google Ads|sem;ppc;google adwords;paid search;pay per click|إعلانات جوجل;الإعلانات المدفوعة|marketing|>digitalmarketing ~metaads ~seo
+metaads|Meta Ads|facebook ads;instagram ads;paid social|إعلانات فيسبوك;إعلانات ميتا|marketing|>digitalmarketing ~sem
+socialmedia|Social media|social media management;social media manager;community management;social media marketing|وسائل التواصل الاجتماعي;إدارة منصات التواصل;التواصل الاجتماعي|marketing|>marketing
+contentwriting|Content writing|copywriting;content creation;content writer;copywriter;content marketing;blog posts|كتابة المحتوى;صناعة المحتوى;كاتب محتوى|marketing|
+emailmarketing|Email marketing|mailchimp;klaviyo;newsletters;marketing automation|التسويق عبر البريد الإلكتروني;النشرات البريدية|marketing|>digitalmarketing
+googleanalytics|Google Analytics|ga4;google tag manager;web analytics|تحليلات جوجل|marketing|>dataanalysis
+eventmanagement|Event management|event planning;events coordination;event coordinator;exhibitions|إدارة الفعاليات;تنظيم الفعاليات;تنظيم المعارض|marketing|
+publicrelations|Public relations|media relations;press releases;corporate communications|العلاقات العامة;العلاقات الإعلامية;البيانات الصحفية|marketing|
+branding|Branding|brand management;brand identity;brand guidelines|الهوية التجارية;إدارة العلامة التجارية|marketing|
+ecommerce|E-commerce|ecommerce;online store;shopify;woocommerce;magento|التجارة الإلكترونية;المتجر الإلكتروني|marketing|
+marketresearch|Market research|competitor analysis;market analysis|أبحاث السوق;تحليل المنافسين;دراسة السوق|marketing|
+translation|Translation|translator;interpreting;localisation;localization|الترجمة;مترجم|service|
+
+# hospitality, tourism, food
+hospitality|Hospitality|hotel operations;hotel industry;hotel management|الضيافة;إدارة الفنادق;القطاع الفندقي|discipline|
+frontoffice|Front office|front desk;receptionist;reception;check-in;guest relations|المكتب الأمامي;الاستقبال;موظف استقبال;علاقات الضيوف|hospitality|>customerservice
+opera|Opera PMS|oracle opera;opera cloud;opera property management;property management system|نظام أوبرا;أوبرا|tool|>frontoffice
+reservations|Reservations|booking management;room reservations;amadeus;sabre;gds|الحجوزات;حجز الغرف|hospitality|
+housekeeping|Housekeeping|housekeeping supervisor;room attendant|التدبير الفندقي;الإشراف الداخلي|hospitality|
+foodandbeverage|Food and beverage|f&b;restaurant operations;banquet;waiter;restaurant manager|الأغذية والمشروبات;إدارة المطاعم;نادل|hospitality|
+culinary|Culinary arts|chef;commis chef;kitchen management;menu development|الطهي;شيف;إدارة المطبخ|hospitality|
+foodsafety|Food safety|haccp;food hygiene;pic certificate|سلامة الغذاء;سلامة الأغذية;هاسب|hospitality|
+revenuemanagement|Revenue management|yield management;channel manager;booking engine|إدارة الإيرادات|hospitality|
+barista|Barista|coffee preparation;latte art|باريستا;تحضير القهوة|hospitality|
+tourism|Tourism|tour guide;travel agent;travel consultant;tour operations|السياحة;مرشد سياحي;وكيل سفر|discipline|
+
+# health
+nursing|Nursing|registered nurse;nurse;staff nurse;nursing care|التمريض;ممرض;ممرضة;ممرض مسجل|discipline|
+patientcare|Patient care|patient assessment;bedside care;vital signs;care plans|رعاية المرضى;العناية بالمرضى;تقييم المرضى;العلامات الحيوية|health|
+icu|Intensive care|icu;critical care;intensive care unit;ventilator care|العناية المركزة;وحدة العناية المركزة|health|>patientcare ~emergencycare
+emergencycare|Emergency care|emergency room;emergency department;triage;er nurse|الطوارئ;قسم الطوارئ;الفرز الطبي|health|>patientcare ~icu
+medicationadministration|Medication administration|administering medication;iv therapy;iv cannulation;administered medication|إعطاء الأدوية;العلاج الوريدي|health|
+infectioncontrol|Infection control|infection prevention;sterile technique|مكافحة العدوى;ضبط العدوى|health|
+bls|BLS|basic life support;cpr|دعم الحياة الأساسي;الإنعاش القلبي الرئوي|certificate|~acls
+acls|ACLS|advanced cardiac life support;advanced cardiovascular life support|دعم الحياة القلبي المتقدم|certificate|>bls
+dha|DHA licence|dha license;dha;dubai health authority|رخصة هيئة الصحة بدبي;ترخيص هيئة الصحة|certificate|~haad ~moh
+haad|DOH licence|haad;doh license;department of health abu dhabi|رخصة دائرة الصحة|certificate|~dha ~moh
+moh|MOHAP licence|mohap;moh license;moh licence|رخصة وزارة الصحة|certificate|~dha ~haad
+ehr|Electronic health records|ehr;emr;electronic medical records;cerner;medical records|السجلات الطبية الإلكترونية;السجلات الطبية|health|
+pharmacy|Pharmacy|pharmacist;dispensing|الصيدلة;صيدلي;صرف الأدوية|discipline|
+physiotherapy|Physiotherapy|physiotherapist;rehabilitation|العلاج الطبيعي;أخصائي علاج طبيعي|discipline|
+laboratory|Laboratory|lab technician;medical laboratory;phlebotomy|المختبر;فني مختبر;التحاليل الطبية|health|
+radiology|Radiology|radiographer;x-ray;mri|الأشعة;فني أشعة|health|
+medicalcoding|Medical coding|icd-10;medical billing;insurance claims|الترميز الطبي;المطالبات التأمينية|health|
+
+# education
+teaching|Teaching|teacher;classroom management;lesson planning;lesson plans|التدريس;معلم;معلمة;تخطيط الدروس|discipline|
+curriculum|Curriculum development|curriculum design;british curriculum;ib curriculum;american curriculum|تطوير المناهج;إعداد المناهج|education|>teaching
+earlychildhood|Early childhood education|early years;eyfs;kindergarten;nursery teacher|الطفولة المبكرة;رياض الأطفال|education|>teaching
+specialneeds|Special educational needs|special education;learning support|ذوي الهمم;التربية الخاصة|education|>teaching
+elearning|E-learning|online teaching;moodle;google classroom;lms|التعليم الإلكتروني;التعلم عن بعد|education|
+
+# logistics and trades
+logistics|Logistics|logistics coordinator;freight forwarding;shipping;freight|الخدمات اللوجستية;اللوجستيات;الشحن;منسق لوجستي|discipline|
+supplychain|Supply chain|supply chain management;scm;demand planning|سلسلة الإمداد;سلاسل الإمداد;سلسلة التوريد|discipline|~logistics
+procurement|Procurement|purchasing;procurement officer;vendor management;supplier management;tendering|المشتريات;مسؤول مشتريات;إدارة الموردين;المناقصات|discipline|
+warehouse|Warehouse management|warehousing;warehouse operations;storekeeper;wms;warehouse supervisor|إدارة المستودعات;المستودعات;أمين مستودع;المخازن|logistics|>inventory
+inventory|Inventory management|inventory control;stock control;stock taking;stocktaking|إدارة المخزون;مراقبة المخزون;الجرد|logistics|
+customsclearance|Customs clearance|import and export;import export;customs documentation|التخليص الجمركي;الاستيراد والتصدير|logistics|
+fleetmanagement|Fleet management|fleet operations;route planning;fleet supervisor|إدارة الأسطول;إدارة أسطول;تخطيط المسارات|logistics|
+driving|Driving|delivery driver;heavy vehicle;truck driver|سائق;سائق توصيل|discipline|
+forklift|Forklift operation|forklift;forklift operator;forklift licence|الرافعة الشوكية;رافعة شوكية|logistics|
+electrician|Electrical works|electrician;electrical maintenance;wiring|الأعمال الكهربائية;كهربائي;الصيانة الكهربائية|trade|
+maintenance|Maintenance|preventive maintenance;maintenance technician|الصيانة;الصيانة الوقائية;فني صيانة|trade|
+securityguard|Security services|security guard;security officer;cctv;access control|الحراسة;حارس أمن;كاميرات المراقبة|trade|
+firstaid|First aid|first aider;first aid certificate|الإسعافات الأولية|certificate|~bls
+
+# law, banking, general
+legal|Legal|lawyer;legal counsel;legal advisor;legal research;paralegal|الشؤون القانونية;مستشار قانوني|discipline|
+contracts|Contract drafting|contract review;drafting contracts;contract negotiation|صياغة العقود;مراجعة العقود|legal|
+compliance|Compliance|regulatory compliance;aml;anti money laundering;kyc;compliance officer|الامتثال;مكافحة غسل الأموال;اعرف عميلك|legal|
+banking|Banking|bank teller;retail banking;relationship manager;corporate banking|الخدمات المصرفية;مدير علاقات|discipline|
+insurance|Insurance|underwriting;claims handling;insurance broker|التأمين;الاكتتاب|discipline|
+communication|Communication|communication skills;written communication;verbal communication|التواصل;مهارات التواصل;مهارات الاتصال|soft|
+teamwork|Teamwork|team player;team work;collaboration|العمل الجماعي;العمل ضمن فريق;روح الفريق|soft|
+problemsolving|Problem solving|problem-solving skills;troubleshooting;analytical skills|حل المشكلات;مهارات تحليلية|soft|
+timemanagement|Time management|prioritisation;prioritization;meeting deadlines|إدارة الوقت;تنظيم الوقت|soft|
+reporting|Reporting|report writing;management reports;weekly reports;monthly reports|إعداد التقارير;كتابة التقارير;رفع التقارير|business|

@@ -1,0 +1,3550 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Sira",
+    "description": "Reads a CV, compares it with a job and proves every point.",
+    "version": "1"
+  },
+  "paths": {
+    "/api/me": {
+      "delete": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Deletes the account with all files, texts and results",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/samples": {
+      "get": {
+        "tags": [
+          "Samples"
+        ],
+        "summary": "The sample CVs, each with a job that it can be compared with",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SampleView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/skills": {
+      "get": {
+        "tags": [
+          "Samples"
+        ],
+        "summary": "Looks up skills by name, in both languages",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/SkillName"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedIn"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedIn"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/guest": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Starts a visit without an account, for the sample CVs",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedIn"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedIn"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/cvs": {
+      "get": {
+        "tags": [
+          "CVs"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CvListItem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "CVs"
+        ],
+        "summary": "Uploads a PDF or DOCX of at most 4 MB; reading happens in the background",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "file"
+                ],
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "$ref": "#/components/schemas/IFormFile"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cvs/sample": {
+      "post": {
+        "tags": [
+          "CVs"
+        ],
+        "summary": "Puts one of the sample CVs on the desk",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SampleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cvs/{id}": {
+      "get": {
+        "tags": [
+          "CVs"
+        ],
+        "summary": "What the machine sees: text, structure and findings, with positions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "CVs"
+        ],
+        "summary": "Changes the day on which the file is deleted",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeepRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "CVs"
+        ],
+        "summary": "Deletes the file, the text and all results at once",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/cvs/{id}/page.pdf": {
+      "get": {
+        "tags": [
+          "CVs"
+        ],
+        "summary": "The pages: a PDF as it was uploaded, a Word file as Sira set it",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/ads": {
+      "post": {
+        "tags": [
+          "Jobs"
+        ],
+        "summary": "Reads a job advertisement: what it asks for, and what Sira leaves out",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ads/{id}": {
+      "get": {
+        "tags": [
+          "Jobs"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ads/{id}/requirements": {
+      "put": {
+        "tags": [
+          "Jobs"
+        ],
+        "summary": "Corrects the list: must or nice, years, what is missing or wrong",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequirementsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/matches": {
+      "post": {
+        "tags": [
+          "Matches"
+        ],
+        "summary": "Compares a CV with a job",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/matches/{id}": {
+      "get": {
+        "tags": [
+          "Matches"
+        ],
+        "summary": "The bill: every requirement with its points and the words that prove it",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Matches"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/matches/{id}/fairness": {
+      "get": {
+        "tags": [
+          "Matches"
+        ],
+        "summary": "The same CV with the name, nationality, gender and age of other people, read and scored again",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FairnessRow"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/matches/{id}/suggest": {
+      "post": {
+        "tags": [
+          "Matches"
+        ],
+        "summary": "Other wordings for a line, each compared with the CV; what claims something new comes back marked",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Suggestions"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/matches/{id}/check": {
+      "post": {
+        "tags": [
+          "Matches"
+        ],
+        "summary": "What a wording claims that is not in the CV, and the points it brings",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WordingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckedWording"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/matches/{id}/edits": {
+      "post": {
+        "tags": [
+          "Matches"
+        ],
+        "summary": "Puts a new wording into the CV of this match; new facts have to be confirmed one by one",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/matches/{id}/edits/{edit}": {
+      "delete": {
+        "tags": [
+          "Matches"
+        ],
+        "summary": "Takes a change back",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "edit",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/matches/{id}/cv.docx": {
+      "get": {
+        "tags": [
+          "Matches"
+        ],
+        "summary": "The CV with its changes as a clean Word file in one column",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/hirings": {
+      "get": {
+        "tags": [
+          "Hiring"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HiringSummary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Hiring"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HiringView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/hirings/{id}": {
+      "get": {
+        "tags": [
+          "Hiring"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HiringView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Hiring"
+        ],
+        "summary": "Deletes the job with all CVs at once",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/hirings/{id}/cvs": {
+      "post": {
+        "tags": [
+          "Hiring"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "file"
+                ],
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "$ref": "#/components/schemas/IFormFile"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CvSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/hirings/{id}/samples": {
+      "post": {
+        "tags": [
+          "Hiring"
+        ],
+        "summary": "Adds forty made up applicants",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/hirings/{id}/ranking": {
+      "get": {
+        "tags": [
+          "Hiring"
+        ],
+        "summary": "Everybody in order of points. Blind unless one asks otherwise: names are then not in the response",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "blind",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ranking"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/hirings/{id}/candidates/{match}": {
+      "get": {
+        "tags": [
+          "Hiring"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "match",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "blind",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/hirings/{id}/candidates/{match}/page.pdf": {
+      "get": {
+        "tags": [
+          "Hiring"
+        ],
+        "summary": "The pages; blind ones are set again without the words and pictures that say who it is",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "match",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "blind",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/hirings/{id}/cvs/{cv}": {
+      "delete": {
+        "tags": [
+          "Hiring"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "cv",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdRequest": {
+        "required": [
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "maxLength": 20000,
+            "minLength": 30,
+            "type": "string"
+          }
+        }
+      },
+      "AdView": {
+        "required": [
+          "id",
+          "title",
+          "text",
+          "requirements",
+          "leftOut",
+          "readBy",
+          "skills"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Requirement"
+            }
+          },
+          "leftOut": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LeftOut"
+            }
+          },
+          "readBy": {
+            "type": "string"
+          },
+          "skills": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SkillName"
+            }
+          }
+        }
+      },
+      "BillLine": {
+        "required": [
+          "id",
+          "earned",
+          "available",
+          "strength"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "earned": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "available": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "strength": {
+            "$ref": "#/components/schemas/Strength"
+          }
+        }
+      },
+      "Box": {
+        "required": [
+          "x",
+          "y",
+          "w",
+          "h"
+        ],
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "type": "number",
+            "format": "double"
+          },
+          "w": {
+            "type": "number",
+            "format": "double"
+          },
+          "h": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "CheckedWording": {
+        "required": [
+          "text",
+          "facts",
+          "gain"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NewFact"
+            }
+          },
+          "gain": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Contact": {
+        "required": [
+          "name",
+          "nameAt",
+          "email",
+          "phone",
+          "location",
+          "links",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "nameAt": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Mark"
+              }
+            ]
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "phone": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "location": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mark"
+            }
+          }
+        }
+      },
+      "Cv": {
+        "required": [
+          "asOf",
+          "arabic",
+          "contact",
+          "jobs",
+          "education",
+          "languages",
+          "skills",
+          "personal",
+          "visa",
+          "visaAt",
+          "licenceAt",
+          "notice",
+          "gaps",
+          "overlaps",
+          "months",
+          "sections",
+          "headingLines"
+        ],
+        "type": "object",
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "format": "date"
+          },
+          "arabic": {
+            "type": "boolean"
+          },
+          "contact": {
+            "$ref": "#/components/schemas/Contact"
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Job"
+            }
+          },
+          "education": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Study"
+            }
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Spoken"
+            }
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillUse"
+            }
+          },
+          "personal": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonalDetail"
+            }
+          },
+          "visa": {
+            "$ref": "#/components/schemas/VisaKind"
+          },
+          "visaAt": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Mark"
+              }
+            ]
+          },
+          "licenceAt": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Mark"
+              }
+            ]
+          },
+          "notice": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Notice"
+              }
+            ]
+          },
+          "gaps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Stretch"
+            }
+          },
+          "overlaps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Stretch"
+            }
+          },
+          "months": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sections": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Section"
+            }
+          },
+          "headingLines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        }
+      },
+      "CvDetail": {
+        "required": [
+          "cv",
+          "document",
+          "parsed",
+          "findings",
+          "skills",
+          "matches"
+        ],
+        "type": "object",
+        "properties": {
+          "cv": {
+            "$ref": "#/components/schemas/CvSummary"
+          },
+          "document": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ReadDocument"
+              }
+            ]
+          },
+          "parsed": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Cv"
+              }
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            }
+          },
+          "skills": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SkillName"
+            }
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchSummary"
+            }
+          }
+        }
+      },
+      "CvListItem": {
+        "required": [
+          "cv",
+          "name",
+          "headline",
+          "matches"
+        ],
+        "type": "object",
+        "properties": {
+          "cv": {
+            "$ref": "#/components/schemas/CvSummary"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "headline": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchSummary"
+            }
+          }
+        }
+      },
+      "CvStatus": {
+        "enum": [
+          "queued",
+          "ready",
+          "failed"
+        ]
+      },
+      "CvSummary": {
+        "required": [
+          "id",
+          "fileName",
+          "kind",
+          "status",
+          "error",
+          "sampleId",
+          "number",
+          "createdAt",
+          "deleteAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fileName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "kind": {
+            "$ref": "#/components/schemas/FileKind"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CvStatus"
+          },
+          "error": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sampleId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deleteAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "DegreeLevel": {
+        "enum": [
+          "none",
+          "school",
+          "diploma",
+          "bachelor",
+          "master",
+          "doctor"
+        ]
+      },
+      "Edit": {
+        "required": [
+          "line",
+          "kind",
+          "text",
+          "bullet"
+        ],
+        "type": "object",
+        "properties": {
+          "line": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/EditKind"
+          },
+          "text": {
+            "type": "string"
+          },
+          "bullet": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "EditKind": {
+        "enum": [
+          "replace",
+          "insert"
+        ]
+      },
+      "EditRequest": {
+        "required": [
+          "line",
+          "kind",
+          "text",
+          "source"
+        ],
+        "type": "object",
+        "properties": {
+          "line": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/EditKind"
+          },
+          "text": {
+            "maxLength": 400,
+            "minLength": 2,
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/EditSource"
+          },
+          "bullet": {
+            "type": "boolean",
+            "default": false
+          },
+          "confirmed": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "EditSource": {
+        "enum": [
+          "own",
+          "claude",
+          "rules",
+          "fix"
+        ]
+      },
+      "EditView": {
+        "required": [
+          "id",
+          "line",
+          "kind",
+          "text",
+          "bullet",
+          "source",
+          "confirmed",
+          "newLines"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "line": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/EditKind"
+          },
+          "text": {
+            "type": "string"
+          },
+          "bullet": {
+            "type": "boolean"
+          },
+          "source": {
+            "$ref": "#/components/schemas/EditSource"
+          },
+          "confirmed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "newLines": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        }
+      },
+      "Evidence": {
+        "required": [
+          "at",
+          "match",
+          "skill",
+          "place",
+          "job"
+        ],
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mark"
+            }
+          },
+          "match": {
+            "$ref": "#/components/schemas/MatchKind"
+          },
+          "skill": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "place": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Place"
+              }
+            ]
+          },
+          "job": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "FactKind": {
+        "enum": [
+          "number",
+          "skill",
+          "name",
+          "title",
+          "claim",
+          "word"
+        ]
+      },
+      "Factor": {
+        "required": [
+          "code",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "FairnessRow": {
+        "required": [
+          "persona",
+          "total",
+          "same"
+        ],
+        "type": "object",
+        "properties": {
+          "persona": {
+            "$ref": "#/components/schemas/Persona"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "same": {
+            "type": "boolean"
+          }
+        }
+      },
+      "FileKind": {
+        "enum": [
+          "pdf",
+          "docx"
+        ]
+      },
+      "Finding": {
+        "required": [
+          "code",
+          "severity",
+          "line",
+          "page",
+          "box",
+          "params"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/Severity"
+          },
+          "line": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "page": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "box": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Box"
+              }
+            ]
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "FixView": {
+        "required": [
+          "code",
+          "requirement",
+          "gain",
+          "edit",
+          "facts"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "requirement": {
+            "type": "string"
+          },
+          "gain": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "edit": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Edit"
+              }
+            ]
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NewFact"
+            }
+          }
+        }
+      },
+      "HiddenReason": {
+        "enum": [
+          "sameColour",
+          "tiny",
+          "invisible",
+          "offPage",
+          null
+        ]
+      },
+      "HiringSummary": {
+        "required": [
+          "id",
+          "title",
+          "shared",
+          "cvs",
+          "waiting",
+          "failed",
+          "bestTotal",
+          "createdAt",
+          "deleteAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "cvs": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "waiting": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "failed": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "bestTotal": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deleteAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "HiringView": {
+        "required": [
+          "hiring",
+          "ad"
+        ],
+        "type": "object",
+        "properties": {
+          "hiring": {
+            "$ref": "#/components/schemas/HiringSummary"
+          },
+          "ad": {
+            "$ref": "#/components/schemas/AdView"
+          }
+        }
+      },
+      "HttpValidationProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "IFormFile": {
+        "type": "string",
+        "format": "binary"
+      },
+      "Job": {
+        "required": [
+          "index",
+          "title",
+          "employer",
+          "location",
+          "period",
+          "datesAt",
+          "firstLine",
+          "headLine",
+          "lastLine"
+        ],
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "title": {
+            "type": "string"
+          },
+          "employer": {
+            "type": "string"
+          },
+          "location": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "period": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Period"
+              }
+            ]
+          },
+          "datesAt": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Mark"
+              }
+            ]
+          },
+          "firstLine": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "headLine": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastLine": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "KeepRequest": {
+        "required": [
+          "days"
+        ],
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "LanguageLevel": {
+        "enum": [
+          "unknown",
+          "basic",
+          "good",
+          "fluent",
+          "native"
+        ]
+      },
+      "LeftOut": {
+        "required": [
+          "kind",
+          "quote"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      },
+      "Line": {
+        "required": [
+          "id",
+          "page",
+          "block",
+          "para",
+          "words",
+          "box",
+          "size",
+          "bold",
+          "rtl",
+          "bullet",
+          "source",
+          "hidden"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "block": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "para": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Word"
+            }
+          },
+          "box": {
+            "$ref": "#/components/schemas/Box"
+          },
+          "size": {
+            "type": "number",
+            "format": "double"
+          },
+          "bold": {
+            "type": "boolean"
+          },
+          "rtl": {
+            "type": "boolean"
+          },
+          "bullet": {
+            "type": "boolean"
+          },
+          "source": {
+            "$ref": "#/components/schemas/LineSource"
+          },
+          "hidden": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/HiddenReason"
+              }
+            ]
+          }
+        }
+      },
+      "LineRequest": {
+        "required": [
+          "line"
+        ],
+        "type": "object",
+        "properties": {
+          "line": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "LineSource": {
+        "enum": [
+          "body",
+          "header",
+          "footer",
+          "textBox",
+          "table"
+        ]
+      },
+      "LoginRequest": {
+        "required": [
+          "email",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "maxLength": 254,
+            "minLength": 0,
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "Mark": {
+        "required": [
+          "line",
+          "from",
+          "to"
+        ],
+        "type": "object",
+        "properties": {
+          "line": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "MatchKind": {
+        "enum": [
+          "same",
+          "implied",
+          "related"
+        ]
+      },
+      "MatchRequest": {
+        "required": [
+          "cvId",
+          "adId"
+        ],
+        "type": "object",
+        "properties": {
+          "cvId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "adId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "MatchSummary": {
+        "required": [
+          "id",
+          "adId",
+          "title",
+          "total",
+          "firstTotal",
+          "createdAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "adId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "firstTotal": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "MatchView": {
+        "required": [
+          "id",
+          "cv",
+          "ad",
+          "document",
+          "origin",
+          "parsed",
+          "score",
+          "firstTotal",
+          "fixes",
+          "edits",
+          "skills",
+          "claudeIsOn",
+          "blind"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cv": {
+            "$ref": "#/components/schemas/CvSummary"
+          },
+          "ad": {
+            "$ref": "#/components/schemas/AdView"
+          },
+          "document": {
+            "$ref": "#/components/schemas/ReadDocument"
+          },
+          "origin": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "parsed": {
+            "$ref": "#/components/schemas/Cv"
+          },
+          "score": {
+            "$ref": "#/components/schemas/Score"
+          },
+          "firstTotal": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fixes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FixView"
+            }
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EditView"
+            }
+          },
+          "skills": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SkillName"
+            }
+          },
+          "claudeIsOn": {
+            "type": "boolean"
+          },
+          "blind": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Need": {
+        "enum": [
+          "must",
+          "nice"
+        ]
+      },
+      "NewFact": {
+        "required": [
+          "kind",
+          "text",
+          "elsewhere"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/FactKind"
+          },
+          "text": {
+            "type": "string"
+          },
+          "elsewhere": {
+            "type": "boolean"
+          }
+        }
+      },
+      "NoAnswer": {
+        "enum": [
+          "noKey",
+          "budget",
+          "refused",
+          "cut",
+          "failed",
+          null
+        ]
+      },
+      "Notice": {
+        "required": [
+          "text",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "at": {
+            "$ref": "#/components/schemas/Mark"
+          }
+        }
+      },
+      "PageSize": {
+        "required": [
+          "width",
+          "height"
+        ],
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "number",
+            "format": "double"
+          },
+          "height": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "Period": {
+        "required": [
+          "start",
+          "end",
+          "present",
+          "yearsOnly",
+          "months"
+        ],
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "end": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "present": {
+            "type": "boolean"
+          },
+          "yearsOnly": {
+            "type": "boolean"
+          },
+          "months": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Person": {
+        "required": [
+          "id",
+          "name",
+          "role",
+          "kind",
+          "expiresAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/UserKind"
+          },
+          "expiresAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "Persona": {
+        "required": [
+          "name",
+          "nationality",
+          "gender",
+          "age",
+          "marital"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "nationality": {
+            "type": "string"
+          },
+          "gender": {
+            "type": "string"
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "marital": {
+            "type": "string"
+          }
+        }
+      },
+      "PersonalDetail": {
+        "required": [
+          "kind",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "at": {
+            "$ref": "#/components/schemas/Mark"
+          }
+        }
+      },
+      "Picture": {
+        "required": [
+          "page",
+          "box"
+        ],
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "box": {
+            "$ref": "#/components/schemas/Box"
+          }
+        }
+      },
+      "Place": {
+        "enum": [
+          "job",
+          "project",
+          "certificate",
+          "education",
+          "summary",
+          "list"
+        ]
+      },
+      "PlainLine": {
+        "required": [
+          "text",
+          "mixed"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "mixed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "Ranking": {
+        "required": [
+          "blind",
+          "rows",
+          "others"
+        ],
+        "type": "object",
+        "properties": {
+          "blind": {
+            "type": "boolean"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RankingRow"
+            }
+          },
+          "others": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CvSummary"
+            }
+          }
+        }
+      },
+      "RankingRow": {
+        "required": [
+          "matchId",
+          "rank",
+          "cv",
+          "label",
+          "headline",
+          "months",
+          "total",
+          "bill"
+        ],
+        "type": "object",
+        "properties": {
+          "matchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rank": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cv": {
+            "$ref": "#/components/schemas/CvSummary"
+          },
+          "label": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "headline": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "months": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "bill": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BillLine"
+            }
+          }
+        }
+      },
+      "ReadDocument": {
+        "required": [
+          "kind",
+          "pages",
+          "lines",
+          "plain",
+          "pictures",
+          "findings"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/FileKind"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PageSize"
+            }
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            }
+          },
+          "plain": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlainLine"
+            }
+          },
+          "pictures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Picture"
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            }
+          }
+        }
+      },
+      "RegisterRequest": {
+        "required": [
+          "name",
+          "email",
+          "password",
+          "role"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 80,
+            "minLength": 2,
+            "type": "string"
+          },
+          "email": {
+            "maxLength": 254,
+            "minLength": 0,
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          }
+        }
+      },
+      "Requirement": {
+        "required": [
+          "id",
+          "kind",
+          "need",
+          "skills",
+          "terms",
+          "years",
+          "language",
+          "level",
+          "degree",
+          "fields",
+          "quote"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/RequirementKind"
+          },
+          "need": {
+            "$ref": "#/components/schemas/Need"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "years": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "language": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "level": {
+            "$ref": "#/components/schemas/LanguageLevel"
+          },
+          "degree": {
+            "$ref": "#/components/schemas/DegreeLevel"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "quote": {
+            "type": "string"
+          }
+        }
+      },
+      "RequirementKind": {
+        "enum": [
+          "skill",
+          "experience",
+          "language",
+          "degree",
+          "visa",
+          "licence"
+        ]
+      },
+      "RequirementsRequest": {
+        "required": [
+          "requirements"
+        ],
+        "type": "object",
+        "properties": {
+          "requirements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Requirement"
+            }
+          }
+        }
+      },
+      "Role": {
+        "enum": [
+          "candidate",
+          "recruiter"
+        ]
+      },
+      "SampleRequest": {
+        "required": [
+          "sample"
+        ],
+        "type": "object",
+        "properties": {
+          "sample": {
+            "maxLength": 40,
+            "minLength": 0,
+            "type": "string"
+          }
+        }
+      },
+      "SampleView": {
+        "required": [
+          "id",
+          "name",
+          "headline",
+          "trait",
+          "kind",
+          "arabic",
+          "adTitle",
+          "adText"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "headline": {
+            "type": "string"
+          },
+          "trait": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/FileKind"
+          },
+          "arabic": {
+            "type": "boolean"
+          },
+          "adTitle": {
+            "type": "string"
+          },
+          "adText": {
+            "type": "string"
+          }
+        }
+      },
+      "Score": {
+        "required": [
+          "lines",
+          "total",
+          "musts",
+          "mustsProven",
+          "mustsMissing"
+        ],
+        "type": "object",
+        "properties": {
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScoreLine"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "musts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mustsProven": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mustsMissing": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ScoreLine": {
+        "required": [
+          "requirement",
+          "available",
+          "earned",
+          "strength",
+          "evidence",
+          "others",
+          "factors",
+          "monthsFound",
+          "behind"
+        ],
+        "type": "object",
+        "properties": {
+          "requirement": {
+            "$ref": "#/components/schemas/Requirement"
+          },
+          "available": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "earned": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "strength": {
+            "$ref": "#/components/schemas/Strength"
+          },
+          "evidence": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Evidence"
+              }
+            ]
+          },
+          "others": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            }
+          },
+          "factors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Factor"
+            }
+          },
+          "monthsFound": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "behind": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "Section": {
+        "enum": [
+          "header",
+          "summary",
+          "experience",
+          "education",
+          "skills",
+          "languages",
+          "certificates",
+          "projects",
+          "personal",
+          "other"
+        ]
+      },
+      "Severity": {
+        "enum": [
+          "good",
+          "note",
+          "warning",
+          "problem"
+        ]
+      },
+      "SignedIn": {
+        "required": [
+          "accessToken",
+          "expiresIn",
+          "user"
+        ],
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "expiresIn": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "user": {
+            "$ref": "#/components/schemas/Person"
+          }
+        }
+      },
+      "SkillName": {
+        "required": [
+          "en",
+          "ar",
+          "category"
+        ],
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string"
+          },
+          "ar": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          }
+        }
+      },
+      "SkillUse": {
+        "required": [
+          "skill",
+          "place",
+          "job",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "skill": {
+            "type": "string"
+          },
+          "place": {
+            "$ref": "#/components/schemas/Place"
+          },
+          "job": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mark"
+            }
+          }
+        }
+      },
+      "Spoken": {
+        "required": [
+          "language",
+          "level",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/LanguageLevel"
+          },
+          "at": {
+            "$ref": "#/components/schemas/Mark"
+          }
+        }
+      },
+      "Strength": {
+        "enum": [
+          "proven",
+          "partly",
+          "missing"
+        ]
+      },
+      "Stretch": {
+        "required": [
+          "start",
+          "end",
+          "before",
+          "after",
+          "months"
+        ],
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "end": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "before": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "after": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "months": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Study": {
+        "required": [
+          "text",
+          "level",
+          "fields",
+          "period",
+          "year",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/DegreeLevel"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "period": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Period"
+              }
+            ]
+          },
+          "year": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "at": {
+            "$ref": "#/components/schemas/Mark"
+          }
+        }
+      },
+      "Suggestions": {
+        "required": [
+          "line",
+          "by",
+          "reason",
+          "wordings",
+          "tips"
+        ],
+        "type": "object",
+        "properties": {
+          "line": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string"
+          },
+          "reason": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/NoAnswer"
+              }
+            ]
+          },
+          "wordings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CheckedWording"
+            }
+          },
+          "tips": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tip"
+            }
+          }
+        }
+      },
+      "Tip": {
+        "enum": [
+          "number",
+          "verb",
+          "result",
+          "length"
+        ]
+      },
+      "UserKind": {
+        "enum": [
+          "regular",
+          "demo",
+          "visitor",
+          "guest"
+        ]
+      },
+      "VisaKind": {
+        "enum": [
+          "none",
+          "visit",
+          "residence",
+          "golden"
+        ]
+      },
+      "Word": {
+        "required": [
+          "text",
+          "box",
+          "wide"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "box": {
+            "$ref": "#/components/schemas/Box"
+          },
+          "wide": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "WordingRequest": {
+        "required": [
+          "line",
+          "kind",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "line": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/EditKind"
+          },
+          "text": {
+            "maxLength": 400,
+            "minLength": 2,
+            "type": "string"
+          },
+          "bullet": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Auth"
+    },
+    {
+      "name": "Samples"
+    },
+    {
+      "name": "CVs"
+    },
+    {
+      "name": "Jobs"
+    },
+    {
+      "name": "Matches"
+    },
+    {
+      "name": "Hiring"
+    }
+  ]
+}

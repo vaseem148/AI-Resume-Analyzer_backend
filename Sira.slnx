@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Sira.Core/Sira.Core.csproj" />
+  <Project Path="src/Sira.Samples/Sira.Samples.csproj" />
+  <Project Path="src/Sira.Api/Sira.Api.csproj" />
+  <Project Path="tests/Sira.Tests/Sira.Tests.csproj" />
+</Solution>

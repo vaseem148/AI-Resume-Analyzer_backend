@@ -1,0 +1,11 @@
+.git
+.github
+.vs
+.idea
+.pgdata
+.env
+**/bin
+**/obj
+**/TestResults
+tests
+README.md

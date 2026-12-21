@@ -1,0 +1,162 @@
+# id | name | other spellings | Arabic names, the first is shown | category | >implies ~related
+# A spelling with = counts only in this case, one with ? also needs another skill beside it or a skills section.
+# "A >B": who has worked with A has worked with B. "A ~B": close, but not the same.
+
+# languages
+csharp|C#|c sharp;c-sharp;csharp|سي شارب|language|>oop ~java
+java|Java|java se;java ee;core java|جافا|language|>oop ~kotlin ~csharp
+kotlin|Kotlin||كوتلن|language|>oop ~java
+python|Python|python3;python 3|بايثون;بايثن|language|~r
+javascript|JavaScript|js;ecmascript;es6;java script|جافا سكريبت;جافاسكريبت|language|
+typescript|TypeScript|?TS;type script|تايب سكريبت;تايبسكريبت|language|>javascript
+php|PHP|php 8;php8|بي إتش بي|language|
+go|Go|golang;?Go|جو لانج|language|
+rust|Rust|?Rust|راست|language|~cpp
+cpp|C++|cpp;c plus plus|سي بلس بلس|language|~c ~rust
+c|C|?C;ansi c|لغة سي|language|~cpp
+ruby|Ruby|?Ruby|روبي|language|
+swift|Swift|?Swift|سويفت|language|~kotlin
+dart|Dart|?Dart|دارت|language|
+scala|Scala|?Scala|سكالا|language|~java
+r|R|?R;r language;rstudio|لغة آر|language|~python
+sql|SQL|structured query language|إس كيو إل;لغة الاستعلام|language|
+bash|Bash|shell scripting;shell script;bash scripting|باش|language|>linux
+powershell|PowerShell|power shell|باور شيل|language|~bash
+html|HTML|html5|إتش تي إم إل|language|
+css|CSS|css3;stylesheets|سي إس إس|language|
+vba|VBA|excel macros;excel vba|ماكرو إكسل|language|>excel
+matlab|MATLAB|matlab simulink|ماتلاب|language|
+
+# frameworks
+dotnet|.NET|dotnet;.net core;dot net;.net framework;.net 8;.net 9;.net 10|دوت نت|framework|>csharp
+aspnet|ASP.NET Core|asp.net;aspnet;asp net core;asp.net mvc;asp.net web api|إيه إس بي دوت نت|framework|>dotnet >rest ~spring
+efcore|Entity Framework|ef core;entity framework core|إنتيتي فريمورك|framework|>orm >dotnet >sql ~hibernate
+spring|Spring Boot|springboot;spring framework;?Spring;spring mvc;spring cloud|سبرينغ بوت|framework|>java >rest ~aspnet
+hibernate|Hibernate|jpa|هايبرنيت|framework|>orm >java >sql ~efcore
+orm|ORM|object relational mapping;object-relational mapper|ربط الكائنات بقواعد البيانات|concept|>sql
+django|Django|django rest framework|جانغو;دجانغو|framework|>python >orm ~flask ~fastapi
+flask|Flask||فلاسك|framework|>python ~django ~fastapi
+fastapi|FastAPI|fast api||framework|>python >rest ~flask ~django
+laravel|Laravel||لارافيل|framework|>php >orm ~symfony
+symfony|Symfony|||framework|>php ~laravel
+rails|Ruby on Rails|rails;ror|روبي أون ريلز|framework|>ruby >orm
+nodejs|Node.js|node;nodejs;node js|نود جي إس|framework|>javascript
+express|Express|express.js;expressjs;?Express|إكسبرس|framework|>nodejs >rest ~nestjs
+nestjs|NestJS|nest.js;?Nest|نيست جي إس|framework|>nodejs >typescript >rest ~express
+react|React|react.js;reactjs;react js;?React|رياكت|framework|>javascript >frontend ~vue ~angular ~svelte
+nextjs|Next.js|nextjs;next js|نكست جي إس|framework|>react ~nuxt
+vue|Vue.js|vue;vuejs;vue js;vue 3|فيو جي إس|framework|>javascript >frontend ~react ~angular ~svelte
+nuxt|Nuxt|nuxt.js;nuxtjs||framework|>vue ~nextjs
+angular|Angular|angularjs;angular.js|أنغولار|framework|>typescript >frontend ~react ~vue
+svelte|Svelte|sveltekit||framework|>javascript >frontend ~react ~vue
+redux|Redux|redux toolkit||framework|>react
+jquery|jQuery||جيكويري|framework|>javascript
+tailwind|Tailwind CSS|tailwind;tailwindcss|تيلويند|framework|>css ~bootstrap
+bootstrap|Bootstrap||بوتستراب|framework|>css ~tailwind
+sass|Sass|scss||framework|>css
+flutter|Flutter||فلاتر|framework|>dart >mobile ~reactnative
+reactnative|React Native||رياكت نيتف|framework|>react >mobile ~flutter
+android|Android|android sdk;android studio;jetpack compose|أندرويد|framework|>mobile ~ios
+ios|iOS|swiftui;uikit;xcode|آي أو إس|framework|>mobile >swift ~android
+unity|Unity|?Unity;unity 3d|يونيتي|framework|>csharp
+graphql|GraphQL|apollo graphql|غراف كيو إل|concept|~rest
+rest|REST APIs|?REST;restful;rest api;restful api;restful apis;web api;web apis|واجهات برمجية;واجهات برمجة التطبيقات|concept|~graphql ~grpc
+grpc|gRPC|protobuf;protocol buffers||concept|~rest
+websocket|WebSockets|websocket;signalr;socket.io||concept|
+frontend|Front-end development|front end;frontend;front end developer;frontend developer;front end engineer;ui developer|تطوير الواجهات;مطور واجهات أمامية|discipline|
+backend|Back-end development|back end;backend;backend developer;back end developer;backend engineer;back end engineer|تطوير الخلفية;مطور واجهات خلفية;مطور خلفية|discipline|
+fullstack|Full-stack development|full stack;fullstack;full stack developer;full stack engineer|تطوير متكامل;مطور متكامل|discipline|>frontend >backend
+mobile|Mobile development|mobile apps;mobile developer;mobile app development|تطوير تطبيقات الجوال;مطور تطبيقات|discipline|
+softwareengineering|Software engineering|software engineer;software developer;software development;web developer;programmer|هندسة البرمجيات;مهندس برمجيات;مطور برمجيات;تطوير البرمجيات|discipline|
+
+# concepts and practice
+oop|Object-oriented programming|oop;object oriented;object-oriented design;solid principles|البرمجة كائنية التوجه|concept|
+microservices|Microservices|micro services;microservice architecture;distributed systems|الخدمات المصغرة|concept|
+eventdriven|Event-driven architecture|event driven;event sourcing;cqrs;message queues;message broker|البنية القائمة على الأحداث|concept|
+designpatterns|Design patterns|clean architecture;domain driven design;ddd|أنماط التصميم|concept|>oop
+unittesting|Unit testing|unit tests;xunit;nunit;junit;jest;vitest;pytest;mstest|اختبار الوحدات|practice|>testing
+testing|Software testing|qa;quality assurance;test automation;automated testing;automated tests;qa engineer|اختبار البرمجيات;مختبر برمجيات|discipline|
+selenium|Selenium|selenium webdriver|سيلينيوم|tool|>testing ~playwright ~cypress
+playwright|Playwright|||tool|>testing ~selenium ~cypress
+cypress|Cypress|?Cypress||tool|>testing ~playwright ~selenium
+postman|Postman|||tool|>rest
+tdd|Test-driven development|tdd;test driven development||practice|>unittesting
+cicd|CI/CD|continuous integration;continuous delivery;continuous deployment;ci cd pipelines|التكامل المستمر|practice|
+agile|Agile|kanban;agile methodologies;agile methodology|أجايل;المنهجية الرشيقة|practice|
+scrum|Scrum|scrum master|سكرم|practice|>agile
+git|Git|github;gitlab;bitbucket;version control|غيت;جيت|tool|
+jira|Jira|atlassian jira||tool|~trello
+trello|Trello|asana;monday.com||tool|~jira
+security|Application security|owasp;secure coding|أمن التطبيقات|concept|~cybersecurity
+oauth|OAuth|oauth2;openid connect;oidc;jwt;identityserver;keycloak||concept|>security
+
+# data stores and messaging
+postgresql|PostgreSQL|postgres;psql;postgre sql|بوستغري إس كيو إل;بوستجرس|database|>sql ~mysql ~sqlserver ~oracle
+mysql|MySQL|mariadb;my sql|ماي إس كيو إل|database|>sql ~postgresql ~sqlserver ~oracle
+sqlserver|SQL Server|mssql;ms sql;microsoft sql server;t-sql;tsql|إس كيو إل سيرفر|database|>sql ~postgresql ~mysql ~oracle
+oracle|Oracle Database|oracle db;pl/sql;plsql;?Oracle|أوراكل|database|>sql ~postgresql ~sqlserver ~mysql
+sqlite|SQLite|||database|>sql
+mongodb|MongoDB|mongo;mongoose|مونغو دي بي|database|>nosql ~dynamodb
+nosql|NoSQL|no sql;document database||concept|
+redis|Redis|redis cache|ريديس|database|>nosql
+elasticsearch|Elasticsearch|elastic search;elk stack;opensearch;kibana|إلاستيك سيرش|database|
+dynamodb|DynamoDB|||database|>nosql >aws ~mongodb
+kafka|Kafka|apache kafka|كافكا|messaging|>eventdriven ~rabbitmq
+rabbitmq|RabbitMQ|rabbit mq;azure service bus;amazon sqs||messaging|>eventdriven ~kafka
+firebase|Firebase|firestore;supabase|فايربيس|cloud|
+
+# cloud and operations
+aws|AWS|amazon web services;ec2;s3 bucket;aws lambda|أمازون ويب سيرفيسز|cloud|>cloud ~azure ~gcp
+azure|Azure|microsoft azure;azure devops;azure functions|أزور|cloud|>cloud ~aws ~gcp
+gcp|Google Cloud|gcp;google cloud platform|جوجل كلاود|cloud|>cloud ~aws ~azure
+cloud|Cloud computing|cloud services;cloud infrastructure;cloud native|الحوسبة السحابية|concept|
+docker|Docker|docker compose;dockerfile;containerization|دوكر|devops|
+kubernetes|Kubernetes|k8s;aks;eks;helm;openshift|كوبرنيتس|devops|>docker
+terraform|Terraform|infrastructure as code;iac;pulumi|تيرافورم|devops|>cloud ~ansible
+ansible|Ansible||أنسيبل|devops|~terraform
+jenkins|Jenkins|jenkins pipelines|جنكنز|devops|>cicd ~githubactions
+githubactions|GitHub Actions|gitlab ci;azure pipelines;circleci||devops|>cicd >git ~jenkins
+linux|Linux|ubuntu;red hat;centos;unix|لينكس|system|
+windowsserver|Windows Server|active directory;group policy|ويندوز سيرفر;الدليل النشط|system|
+nginx|Nginx|apache httpd;reverse proxy||devops|
+monitoring|Monitoring|prometheus;grafana;datadog;application monitoring;opentelemetry|مراقبة الأنظمة|devops|
+devops|DevOps|devops engineer;site reliability;sre;platform engineer|ديف أوبس;مهندس ديف أوبس|discipline|>cicd
+networking|Networking|computer networks;ccna;cisco;tcp/ip;network engineer;routing and switching|الشبكات;شبكات الحاسوب;مهندس شبكات|system|
+cybersecurity|Cybersecurity|cyber security;information security;soc analyst;siem;penetration testing;iso 27001|الأمن السيبراني;أمن المعلومات|discipline|~security
+itsupport|IT support|help desk;helpdesk;technical support;it support specialist;desktop support|الدعم الفني;دعم تقنية المعلومات;فني دعم|discipline|~networking
+vmware|VMware|hyper-v;virtualization||system|
+
+# data and AI
+dataanalysis|Data analysis|data analytics;data analyst;business analytics;analyse data;analyze data|تحليل البيانات;محلل بيانات|discipline|
+datascience|Data science|data scientist|علم البيانات;عالم بيانات|discipline|>dataanalysis ~machinelearning
+dataengineering|Data engineering|data engineer;etl;data pipelines;data warehouse;data warehousing|هندسة البيانات;مهندس بيانات|discipline|>sql
+machinelearning|Machine learning|ml engineer;predictive models;scikit-learn;sklearn;xgboost|تعلم الآلة;التعلم الآلي|concept|~deeplearning
+deeplearning|Deep learning|neural networks;pytorch;tensorflow;keras|التعلم العميق|concept|>machinelearning >python
+nlp|Natural language processing|nlp;text mining|معالجة اللغات الطبيعية|concept|>machinelearning
+llm|Large language models|llm;llms;prompt engineering;generative ai;langchain|النماذج اللغوية الكبيرة;الذكاء الاصطناعي التوليدي|concept|~machinelearning ~nlp
+computervision|Computer vision|opencv;image recognition|الرؤية الحاسوبية|concept|>machinelearning
+statistics|Statistics|statistical analysis;hypothesis testing;regression analysis;a/b testing|الإحصاء;التحليل الإحصائي|concept|~dataanalysis
+pandas|pandas|numpy;jupyter;jupyter notebook||tool|>python >dataanalysis
+spark|Apache Spark|pyspark;databricks;hadoop;?Spark|سبارك|tool|>dataengineering
+airflow|Airflow|apache airflow;dbt||tool|>dataengineering >python
+snowflake|Snowflake|bigquery;redshift||database|>sql >dataengineering
+powerbi|Power BI|powerbi;power bi desktop;dax;power query|باور بي آي|tool|>datavisualization ~tableau ~looker
+tableau|Tableau||تابلو|tool|>datavisualization ~powerbi ~looker
+looker|Looker|looker studio;google data studio;qlik;qlikview||tool|>datavisualization ~powerbi ~tableau
+datavisualization|Data visualisation|data visualization;dashboards;dashboard design;dashboarding|تصور البيانات;لوحات المعلومات|concept|>dataanalysis
+excel|Excel|microsoft excel;ms excel;advanced excel;pivot tables;vlookup;=Excel|إكسل;اكسل;الجداول المحورية|tool|~googlesheets
+googlesheets|Google Sheets|google workspace;google docs|جداول جوجل|tool|~excel
+
+# design
+graphicdesign|Graphic design|graphic designer;visual design|التصميم الجرافيكي;مصمم جرافيك|discipline|
+photoshop|Photoshop|adobe photoshop|فوتوشوب|tool|>graphicdesign ~illustrator
+illustrator|Illustrator|adobe illustrator;coreldraw|إليستريتور|tool|>graphicdesign ~photoshop
+indesign|InDesign|adobe indesign|إن ديزاين|tool|>graphicdesign
+adobecc|Adobe Creative Suite|adobe creative cloud;adobe cc;creative suite|برامج أدوبي|tool|>photoshop >illustrator
+figma|Figma|sketch app;adobe xd|فيغما;فيجما|tool|>uidesign
+canva|Canva||كانفا|tool|~photoshop
+uidesign|UI design|user interface design;ui designer;ui/ux|تصميم واجهات المستخدم;مصمم واجهات|design|~uxdesign
+uxdesign|UX design|user experience;ux designer;user research;usability testing;wireframes;wireframing;prototyping|تجربة المستخدم;تصميم تجربة المستخدم|design|~uidesign
+videoediting|Video editing|premiere pro;adobe premiere;after effects;final cut pro;video production;davinci resolve|المونتاج;تحرير الفيديو;إنتاج الفيديو|design|
+photography|Photography|photographer|التصوير الفوتوغرافي;مصور|design|
+interiordesign|Interior design|interior designer;space planning;3ds max;sketchup|التصميم الداخلي;مصمم داخلي|design|

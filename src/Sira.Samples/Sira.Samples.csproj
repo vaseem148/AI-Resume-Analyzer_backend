@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Sira.Core/Sira.Core.csproj" />
+  </ItemGroup>
+</Project>

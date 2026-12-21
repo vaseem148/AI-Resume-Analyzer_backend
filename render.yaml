@@ -1,0 +1,31 @@
+# Render Blueprint: one free web service in Frankfurt. The database is external (Neon, free tier): paste its connection
+# string into DATABASE_URL after the first sync. Render checks the health address and restarts what does not answer.
+#
+# Fill the database from your own machine first, with the same DATABASE_URL (see "Deploy" in the README). The tenth of a
+# processor that the free plan gives would need far longer to draw and read the 40 example CVs.
+services:
+  - type: web
+    name: sira-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ANTHROPIC_API_KEY # optional: without it rules read the advertisements and suggest wordings
+        sync: false
+      - key: SEED_DEMO
+        value: "true"
+      # Vercel, which serves the web app, and Render itself.
+      - key: PROXY_HOPS
+        value: "2"
+      # 512 MB for the API and for the process that opens the files, which may use 192 MB of them.
+      - key: WORKERS
+        value: "1"
+      - key: DOTNET_GCHeapHardLimit # hexadecimal, 208 MB
+        value: "0xD000000"
